@@ -1,1 +1,797 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robb — Escrow Protection for Property Projects</title>
+<meta name="description" content="Robb holds project funds in escrow until work is verified complete — giving property owners peace of mind and contractors guaranteed payment.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #22c55e;
+    --black: #0a0a0a;
+    --gray-900: #111827;
+    --gray-800: #1f2937;
+    --gray-200: #e5e7eb;
+    --gray-100: #f3f4f6;
+    --white: #ffffff;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 1px solid #1c1c1c;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .btn-nav {
+    background: var(--green) !important;
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.875rem !important;
+  }
+  .btn-nav:hover { background: var(--green-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, #0a2116 100%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid #16a34a55;
+    padding: 4px 12px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: bold;
+    color: var(--white);
+    max-width: 760px;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+  }
+  .hero h1 em {
+    color: var(--green);
+    font-style: normal;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.875rem 2rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    border-radius: 4px;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    border: 1.5px solid #444;
+    border-radius: 4px;
+  }
+  .btn-outline:hover { border-color: #999; }
+  .hero-stat-bar {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid #1c1c1c;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--green);
+    font-weight: bold;
+    display: block;
+    letter-spacing: -0.02em;
+  }
+  .hero-stat .label {
+    font-size: 0.75rem;
+    color: #4b5563;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── THE PROBLEM ── */
+  .section-problem {
+    padding: 96px 24px;
+    background: var(--gray-100);
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: bold;
+    color: var(--black);
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+    max-width: 580px;
+    line-height: 1.2;
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: #d1d5db;
+  }
+  .problem-card {
+    background: var(--white);
+    padding: 2.5rem;
+  }
+  .problem-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: #9ca3af;
+    margin-bottom: 1.25rem;
+  }
+  .problem-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--black);
+    margin-bottom: 0.875rem;
+    line-height: 1.3;
+  }
+  .problem-card p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.75;
+  }
+  .problem-card-accent {
+    width: 28px;
+    height: 2px;
+    background: var(--green);
+    margin-top: 1.5rem;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .section-hiw {
+    padding: 96px 24px;
+    background: var(--black);
+    color: var(--white);
+  }
+  .section-hiw .section-title { color: var(--white); }
+  .hiw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #1c1c1c;
+    margin-top: 3rem;
+  }
+  .hiw-col {
+    background: #0f0f0f;
+    padding: 2.5rem;
+  }
+  .hiw-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #1c1c1c;
+  }
+  .hiw-steps { display: flex; flex-direction: column; }
+  .hiw-step {
+    display: flex;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+  .hiw-step:last-child { padding-bottom: 0; }
+  .hiw-step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .hiw-step-num {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #16a34a66;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .hiw-step-line {
+    width: 1px;
+    flex: 1;
+    background: #1c1c1c;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+  .hiw-step:last-child .hiw-step-line { display: none; }
+  .hiw-step-content h4 {
+    font-family: var(--font-body);
+    font-size: 0.925rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+    margin-top: 5px;
+  }
+  .hiw-step-content p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.65;
+  }
+
+  /* ── KEY FEATURES ── */
+  .section-features {
+    padding: 96px 24px;
+    background: var(--white);
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    border: 1.5px solid var(--gray-200);
+    margin-top: 3rem;
+  }
+  .feature-block {
+    padding: 3rem 2.5rem;
+    border-right: 1.5px solid var(--gray-200);
+  }
+  .feature-block:last-child { border-right: none; }
+  .feature-icon {
+    width: 46px;
+    height: 46px;
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+  .feature-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .feature-block p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.75;
+  }
+
+  /* ── FOR INVESTORS / FOR CONTRACTORS ── */
+  .section-for {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .for-col {
+    padding: 80px 60px;
+  }
+  .for-col-investors {
+    background: var(--gray-900);
+    color: var(--white);
+  }
+  .for-col-contractors {
+    background: var(--green);
+    color: var(--white);
+  }
+  .for-col-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+  }
+  .for-col h2 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-bottom: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .for-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .for-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    opacity: 0.9;
+  }
+  .for-list li::before {
+    content: '\2713';
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .for-col-investors .for-list li::before { color: var(--green-light); }
+  .for-col-contractors .for-list li::before { color: rgba(255,255,255,0.7); }
+  .for-col-cta {
+    margin-top: 2.5rem;
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .for-col-investors .for-col-cta {
+    background: var(--green);
+    color: var(--white);
+  }
+  .for-col-investors .for-col-cta:hover { background: var(--green-dark); }
+  .for-col-contractors .for-col-cta {
+    background: var(--white);
+    color: var(--green-dark);
+  }
+  .for-col-contractors .for-col-cta:hover { background: #f0fdf4; }
+
+  /* ── CTA BANNER ── */
+  .section-cta {
+    background: var(--black);
+    padding: 96px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-cta::before {
+    content: 'ROBB';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(10rem, 22vw, 20rem);
+    font-weight: bold;
+    color: #0f0f0f;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .section-cta h2 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .section-cta p {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    border-top: 1px solid #141414;
+    padding: 48px 24px;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--green);
+    text-decoration: none;
+  }
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: #374151;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: #374151;
+    text-decoration: none;
+    font-size: 0.825rem;
+  }
+  .footer-links a:hover { color: #6b7280; }
+  .footer-copy {
+    font-size: 0.775rem;
+    color: #1f2937;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hiw-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-block { border-right: none; border-bottom: 1.5px solid var(--gray-200); }
+    .feature-block:last-child { border-bottom: none; }
+    .section-for { grid-template-columns: 1fr; }
+    .for-col { padding: 56px 32px; }
+    .hero { padding: 72px 24px 56px; }
+    .hero-stat-bar { gap: 2rem; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .section-problem, .section-hiw, .section-features, .section-cta { padding: 72px 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.25rem; }
+    .hiw-col { padding: 2rem 1.5rem; }
+    .for-col { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Robb</a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#for-investors">For Investors</a></li>
+      <li><a href="#for-contractors">For Contractors</a></li>
+      <li><a href="https://tobuku.github.io/robb/" class="btn-nav">Sign Up</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-label">Escrow-Protected Projects</span>
+    <h1>Your investment,<br><em>protected</em> every<br>step of the way.</h1>
+    <p class="hero-sub">Robb holds project funds in escrow until work is verified complete — giving property owners peace of mind and contractors guaranteed payment.</p>
+    <div class="hero-ctas">
+      <a href="https://tobuku.github.io/robb/" class="btn-primary">Get Started as Investor</a>
+      <a href="https://tobuku.github.io/robb/" class="btn-outline">Join as Contractor</a>
+    </div>
+    <div class="hero-stat-bar">
+      <div class="hero-stat">
+        <span class="num">Escrow</span>
+        <span class="label">Funds held until approved</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">Photo + Video</span>
+        <span class="label">Proof of completion</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">Verified</span>
+        <span class="label">Contractor ratings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="section-problem">
+  <div class="container">
+    <p class="section-label">The Problem</p>
+    <h2 class="section-title">Property projects are built on trust — but trust alone isn't enough.</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <p class="problem-num">01</p>
+        <h3>Owners pay upfront with no guarantee</h3>
+        <p>Property owners release funds hoping the work gets done right. Without a verification layer, there is no recourse when a contractor disappears or delivers substandard work.</p>
+        <div class="problem-card-accent"></div>
+      </div>
+      <div class="problem-card">
+        <p class="problem-num">02</p>
+        <h3>Contractors work without payment security</h3>
+        <p>Contractors complete expensive, labor-intensive work only to face delayed payments, disputes, or non-payment. A handshake deal and an invoice offer little real protection.</p>
+        <div class="problem-card-accent"></div>
+      </div>
+      <div class="problem-card">
+        <p class="problem-num">03</p>
+        <h3>No system to build verified trust</h3>
+        <p>Both sides gamble on reputation alone. Without a verified record of completed projects and fair dealings, every new engagement starts from zero — and uncertainty is baked in.</p>
+        <div class="problem-card-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-hiw" id="how-it-works">
+  <div class="container">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Two sides. One protected project.</h2>
+    <div class="hiw-grid">
+      <div class="hiw-col">
+        <p class="hiw-col-title">For Property Owners / Investors</p>
+        <div class="hiw-steps">
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">1</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Create a project and fund escrow</h4>
+              <p>Define project phases and deposit funds securely. Your money is held — not released — until you approve the completed work.</p>
+            </div>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">2</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Contractor submits proof of completion</h4>
+              <p>When a phase is done, your contractor uploads photo and video evidence directly through Robb for your review.</p>
+            </div>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">3</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Approve and release payment</h4>
+              <p>Review the proof, approve the phase, and Robb releases the payment. You stay in full control at every milestone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-col">
+        <p class="hiw-col-title">For Contractors</p>
+        <div class="hiw-steps">
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">1</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Accept a project with secured escrow</h4>
+              <p>Before you start, you can confirm that payment is already locked in escrow. No chasing invoices. No guessing if you'll get paid.</p>
+            </div>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">2</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Complete the work phase by phase</h4>
+              <p>Execute the project according to the agreed scope. Clear milestones mean no ambiguity about what needs to be done.</p>
+            </div>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-step-left">
+              <div class="hiw-step-num">3</div>
+              <div class="hiw-step-line"></div>
+            </div>
+            <div class="hiw-step-content">
+              <h4>Submit proof and get paid</h4>
+              <p>Upload photos and videos showing the completed work. Once the owner approves, funds are released directly to your account.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section class="section-features">
+  <div class="container">
+    <p class="section-label">Key Features</p>
+    <h2 class="section-title">Everything needed to run a protected project.</h2>
+    <div class="features-grid">
+      <div class="feature-block">
+        <div class="feature-icon">&#128274;</div>
+        <h3>Escrow-Protected Funds</h3>
+        <p>Project funds are held securely from day one. Neither party can access the money until work is verified and approved — eliminating the risk of non-payment and unfinished projects.</p>
+      </div>
+      <div class="feature-block">
+        <div class="feature-icon">&#128247;</div>
+        <h3>Proof of Completion</h3>
+        <p>Contractors document each phase with photo and video evidence uploaded directly in the app. Owners review real documentation before releasing any payment — no more disputes over "is it done?"</p>
+      </div>
+      <div class="feature-block">
+        <div class="feature-icon">&#11088;</div>
+        <h3>Verified Contractor Ratings</h3>
+        <p>Every completed project builds a contractor's verified track record. Ratings are tied to real, documented work — giving owners confidence to hire and helping quality contractors stand out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR INVESTORS / FOR CONTRACTORS -->
+<section class="section-for">
+  <div class="for-col for-col-investors" id="for-investors">
+    <p class="for-col-label">For Property Owners</p>
+    <h2>Fund with confidence.<br>Approve on your terms.</h2>
+    <ul class="for-list">
+      <li>Funds held in escrow — never released until you approve</li>
+      <li>Review photo and video proof before each payment</li>
+      <li>Set clear project phases and milestone payments</li>
+      <li>Access verified contractor ratings before you hire</li>
+      <li>Built-in process if a dispute needs to be resolved</li>
+      <li>Full project history and documentation in one place</li>
+    </ul>
+    <a href="https://tobuku.github.io/robb/" class="for-col-cta">Get Started as Investor</a>
+  </div>
+  <div class="for-col for-col-contractors" id="for-contractors">
+    <p class="for-col-label">For Contractors</p>
+    <h2>Get paid for work<br>you actually complete.</h2>
+    <ul class="for-list">
+      <li>Confirm funds are secured in escrow before you start</li>
+      <li>No more chasing invoices or waiting on checks</li>
+      <li>Build a verified, documented reputation on every job</li>
+      <li>Submit completion proof with photos and video</li>
+      <li>Clear project scopes prevent scope-creep disputes</li>
+      <li>Payment released automatically once the owner approves</li>
+    </ul>
+    <a href="https://tobuku.github.io/robb/" class="for-col-cta">Join as Contractor</a>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section-cta">
+  <div class="cta-inner">
+    <h2>Ready to protect your<br>next project?</h2>
+    <p>Join property owners and contractors who are building with accountability — and getting paid without the risk.</p>
+    <div class="cta-buttons">
+      <a href="https://tobuku.github.io/robb/" class="btn-primary">Get Started as Investor</a>
+      <a href="https://tobuku.github.io/robb/" class="btn-outline">Join as Contractor</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="footer-logo">Robb</a>
+      <p class="footer-tagline">Escrow protection for property projects.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#for-investors">For Investors</a></li>
+      <li><a href="#for-contractors">For Contractors</a></li>
+      <li><a href="https://tobuku.github.io/robb/">Sign Up</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 Robb. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
